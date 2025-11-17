@@ -5,6 +5,7 @@ import { errorConverter, errorHandler } from './middlewares/error.ts';
 import { authLimiter } from './middlewares/rateLimiter.ts';
 import xss from './middlewares/xss.ts';
 import routes from './routes/v1/index.ts';
+import dashboardRoute from './routes/v1/dashboard.route.ts';
 import ApiError from './utils/ApiError.ts';
 import compression from 'compression';
 import cors from 'cors';
@@ -58,6 +59,9 @@ app.get('/api/v1/health', (req, res) => {
 
 // v1 api routes
 app.use('/api/v1', routes);
+
+// dashboard api routes (mounted directly at /api level)
+app.use('/api/dashboard', dashboardRoute);
 
 // send back a 404 error for any unknown api request
 app.use((req, res, next) => {

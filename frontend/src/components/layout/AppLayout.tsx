@@ -1,10 +1,26 @@
-import { Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Outlet, useNavigate } from 'react-router-dom';
 import { SidebarProvider } from '@/components/ui/sidebar';
+import { isAuthenticated } from '@/lib/api';
 import { AppSidebar } from './Sidebar';
 import { Header } from './Header';
 import { Footer } from './Footer';
 
 export const AppLayout = () => {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // Check if user is authenticated, redirect to login if not
+    if (!isAuthenticated()) {
+      navigate('/login');
+    }
+  }, [navigate]);
+
+  // Don't render the layout if user is not authenticated
+  if (!isAuthenticated()) {
+    return null;
+  }
+
   return (
     <SidebarProvider>
       <div className="flex min-h-screen w-full">

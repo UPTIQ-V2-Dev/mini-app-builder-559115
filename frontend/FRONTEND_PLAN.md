@@ -14,7 +14,34 @@
 
 ## Page-by-Page Implementation Plan
 
-### 1. Layout & Navigation
+### 1. Authentication Pages
+**Path:** `/login` & `/register`
+**Files to create:**
+- `src/pages/LoginPage.tsx` - Login page component
+- `src/pages/RegisterPage.tsx` - Registration page component
+- `src/components/auth/LoginForm.tsx` - Login form component
+- `src/components/auth/RegisterForm.tsx` - Registration form component
+- `src/schemas/authSchema.ts` - Zod validation schemas for auth forms
+
+**API Endpoints:**
+- `POST /auth/login` - User login
+- `POST /auth/register` - User registration
+- `POST /auth/refresh-tokens` - Token refresh
+- `POST /auth/logout` - User logout
+
+**Features:**
+- Login form with email and password validation
+- Registration form with name, email, and password
+- Form validation using React Hook Form + Zod
+- Remember me functionality
+- Password visibility toggle
+- Loading states and error handling
+- Redirect to dashboard after successful login
+- Public routes (no authentication required)
+
+---
+
+### 2. Layout & Navigation
 **Files to create/modify:**
 - `src/components/layout/AppLayout.tsx` - Main layout wrapper
 - `src/components/layout/Header.tsx` - Top navigation bar
@@ -27,10 +54,12 @@
 - Theme toggle (dark/light mode using next-themes)
 - Active route highlighting
 - Breadcrumb navigation
+- Protected routes (authentication required)
+- User menu with logout option
 
 ---
 
-### 2. Home/Dashboard Page
+### 3. Home/Dashboard Page
 **Path:** `/`
 **Files to create:**
 - `src/pages/HomePage.tsx`
@@ -51,7 +80,7 @@
 
 ---
 
-### 3. Items/Products Page
+### 4. Items/Products Page
 **Path:** `/items`
 **Files to create:**
 - `src/pages/ItemsPage.tsx`
@@ -74,7 +103,7 @@
 
 ---
 
-### 4. Add/Edit Item Page
+### 5. Add/Edit Item Page
 **Path:** `/items/new` & `/items/:id/edit`
 **Files to create:**
 - `src/pages/ItemFormPage.tsx`
@@ -96,7 +125,7 @@
 
 ---
 
-### 5. Profile/Settings Page
+### 6. Profile/Settings Page
 **Path:** `/profile`
 **Files to create:**
 - `src/pages/ProfilePage.tsx`
@@ -118,7 +147,7 @@
 
 ---
 
-### 6. Error Pages
+### 7. Error Pages
 **Files to create:**
 - `src/pages/NotFoundPage.tsx` - 404 error page
 - `src/pages/ErrorPage.tsx` - Generic error page
@@ -165,11 +194,13 @@
 
 **Routes:**
 ```
-/ - HomePage
-/items - ItemsPage
-/items/new - ItemFormPage (create mode)
-/items/:id/edit - ItemFormPage (edit mode)
-/profile - ProfilePage
+/login - LoginPage (public)
+/register - RegisterPage (public)
+/ - HomePage (protected)
+/items - ItemsPage (protected)
+/items/new - ItemFormPage (create mode, protected)
+/items/:id/edit - ItemFormPage (edit mode, protected)
+/profile - ProfilePage (protected)
 /404 - NotFoundPage
 ```
 
@@ -191,14 +222,16 @@
 ---
 
 ## Implementation Order
-1. Setup routing and layout structure
-2. Create common components and utilities
-3. Implement HomePage with basic dashboard
-4. Build ItemsPage with list functionality
-5. Add ItemFormPage for CRUD operations
-6. Complete ProfilePage
-7. Add error handling and loading states
-8. Implement testing suite
-9. Polish UI/UX and responsiveness
+1. Create authentication pages (LoginPage, RegisterPage)
+2. Setup protected routing and auth guards
+3. Setup layout structure for authenticated users
+4. Create common components and utilities
+5. Implement HomePage with basic dashboard
+6. Build ItemsPage with list functionality
+7. Add ItemFormPage for CRUD operations
+8. Complete ProfilePage
+9. Add error handling and loading states
+10. Implement testing suite
+11. Polish UI/UX and responsiveness
 
 This plan provides a complete small application with CRUD functionality, proper routing, form handling, and modern React patterns using the existing starter template foundation.
